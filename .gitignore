@@ -28,3 +28,6 @@ htmlcov/
 
 # Logs
 *.log
+# Dataset files
+data/raw/
+
