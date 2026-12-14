@@ -1,8 +1,8 @@
-# Python cache files
+# Python cache
 __pycache__/
 *.py[cod]
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 
@@ -16,18 +16,29 @@ venv/
 
 # IDE settings
 .vscode/
+.idea/
 
 # Operating system files
 .DS_Store
 Thumbs.db
 
-# Test and coverage files
+# Testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/
 
 # Logs
 *.log
+
 # Dataset files
 data/raw/
 
+# Project archives
+VeriQuery.zip
+
+# Temporary backup files
+*.bak
+accidental_git_output_backup.txt
+
+# Local testing file
+test_gemini.py

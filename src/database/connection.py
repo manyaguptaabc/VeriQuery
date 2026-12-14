@@ -14,3 +14,22 @@ engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
 )
+
+from src.config import READONLY_DB_USER, READONLY_DB_PASSWORD
+
+if not READONLY_DB_PASSWORD:
+    raise ValueError("Read-only database password is missing.")
+
+READONLY_DATABASE_URL = URL.create(
+    drivername="postgresql+psycopg",
+    username=READONLY_DB_USER,
+    password=READONLY_DB_PASSWORD,
+    host=DB_HOST,
+    port=DB_PORT,
+    database=DB_NAME,
+)
+
+readonly_engine = create_engine(
+    READONLY_DATABASE_URL,
+    pool_pre_ping=True,
+)

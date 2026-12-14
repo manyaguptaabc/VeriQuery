@@ -21,3 +21,5 @@ DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 if not DB_PASSWORD:
     raise ValueError("Database password is missing. Check your .env file.")
+READONLY_DB_USER = os.getenv("READONLY_DB_USER", "veriquery_readonly")
+READONLY_DB_PASSWORD = os.getenv("VERIQUERY_READONLY_PASSWORD")

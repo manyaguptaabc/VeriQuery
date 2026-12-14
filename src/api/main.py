@@ -1,8 +1,7 @@
-
-
 from fastapi import FastAPI
 
 from src.api.analytics import router as analytics_router
+from src.api.text_to_sql import router as text_to_sql_router
 
 app = FastAPI(
     title="VeriQuery API",
@@ -10,8 +9,8 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Register analytics routes
 app.include_router(analytics_router)
+app.include_router(text_to_sql_router)
 
 
 @app.get("/")
@@ -29,3 +28,6 @@ def health_check():
         "status": "healthy",
         "service": "VeriQuery Backend"
     }
+
+from src.api.agent import router as agent_router
+app.include_router(agent_router)

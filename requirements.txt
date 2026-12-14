@@ -2,3 +2,14 @@ pandas
 numpy
 matplotlib
 scikit-learn
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+sqlglot
+google-genai
+python-dotenv
+pydantic
+streamlit
+requests
+pytest
