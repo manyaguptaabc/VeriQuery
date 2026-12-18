@@ -125,7 +125,7 @@ if categories:
 
         st.dataframe(
             category_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -152,12 +152,10 @@ if monthly_data:
     st.subheader("Monthly Revenue Details")
 
     st.dataframe(
-    monthly_df,
-    width="stretch",
-    hide_index=True
-)
-
-    
+        monthly_df,
+        width="stretch",
+        hide_index=True
+    )
 
 st.divider()
 
@@ -183,11 +181,10 @@ if segments:
     st.subheader("RFM Segment Details")
 
     st.dataframe(
-    segment_df,
-    width="stretch",
-    hide_index=True
-)
-    
+        segment_df,
+        width="stretch",
+        hide_index=True
+    )
 
 st.divider()
 
@@ -217,11 +214,134 @@ if segment_revenue:
         st.subheader("Revenue Details")
 
         st.dataframe(
-    revenue_df,
-    width="stretch",
-    hide_index=True
+            revenue_df,
+            width="stretch",
+            hide_index=True
+        )
+
+st.divider()
+
+
+# --------------------------------------------------
+# 6. AI BUSINESS ASSISTANT
+# --------------------------------------------------
+
+st.header("AI Business Assistant")
+
+st.markdown(
+    "Ask questions about your business data in natural language. "
+    "VeriQuery AI will understand your question and respond accordingly."
 )
-        
+
+with st.form("agent_query_form"):
+
+    user_question = st.text_input(
+        "Ask VeriQuery anything",
+        placeholder="e.g. Show the top 5 product categories by revenue"
+    )
+
+    submit_question = st.form_submit_button("Ask VeriQuery")
+
+if submit_question:
+
+    if not user_question.strip():
+
+        st.warning("Please enter a question.")
+
+    else:
+
+        with st.spinner("VeriQuery AI is processing your question..."):
+
+            try:
+                response = requests.post(
+                    f"{API_URL}/agent/query",
+                    json={"question": user_question},
+                    timeout=60
+                )
+
+                response.raise_for_status()
+
+                agent_data = response.json()
+
+                capability = agent_data.get("capability")
+                status = agent_data.get("status")
+
+                if status == "success":
+
+                    st.success("Your question has been processed!")
+
+                    if capability == "SQL_QUERY":
+
+                        st.subheader("Generated SQL Query")
+
+                        st.code(
+                            agent_data.get("sql", ""),
+                            language="sql"
+                        )
+
+                        results = agent_data.get("results", [])
+
+                        st.subheader("Query Results")
+
+                        if results:
+
+                            results_df = pd.DataFrame(results)
+
+                            st.dataframe(
+                                results_df,
+                                width="stretch",
+                                hide_index=True
+                            )
+
+                        else:
+
+                            st.info("No records found.")
+
+                    elif capability == "GENERAL_RESPONSE":
+
+                        st.subheader("VeriQuery AI Response")
+
+                        st.write(
+                            agent_data.get("answer", "")
+                        )
+
+                elif status == "needs_clarification":
+
+                    st.warning(
+                        agent_data.get(
+                            "answer",
+                            "Could you please provide more details?"
+                        )
+                    )
+
+                else:
+
+                    st.warning(
+                        "The agent returned an unexpected response."
+                    )
+
+            except requests.exceptions.Timeout:
+
+                st.error(
+                    "The request timed out. Please try again."
+                )
+
+            except requests.exceptions.HTTPError as error:
+
+                st.error(
+                    f"Agent API returned an error: {error}"
+                )
+
+                try:
+                    st.json(response.json())
+                except ValueError:
+                    st.write(response.text)
+
+            except requests.exceptions.RequestException as error:
+
+                st.error(
+                    f"Unable to connect to the Agent API: {error}"
+                )
 
 st.divider()
 
@@ -233,3 +353,4 @@ st.divider()
 st.caption(
     "VeriQuery | AI-Powered Business Intelligence Platform"
 )
+
