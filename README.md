@@ -1,62 +1,234 @@
 # VeriQuery
-### AI-Powered Business Intelligence and Predictive Analytics Platform
+### AI-Powered Business Intelligence and Analytics Platform
 
-## Overview
+VeriQuery is an AI-powered Business Intelligence platform that enables users to explore business data, analyze customer behaviour, and retrieve actionable insights using natural language.
 
-VeriQuery is an AI-powered business intelligence platform designed
-to help businesses explore data, understand customer behaviour,
-and obtain insights using natural language.
-
-The platform combines data analytics, machine learning,
-Generative AI, Retrieval-Augmented Generation (RAG), and
-SQL-based data querying in one application.
+It combines Generative AI, Text-to-SQL, Machine Learning, PostgreSQL, and interactive analytics dashboards to make business data exploration more accessible.
 
 ## Key Features
 
-- Business Analytics Dashboard
-- Customer Segmentation using RFM and K-Means
-- Natural Language to SQL
-- AI-Powered Business Insights
-- Retrieval-Augmented Generation (RAG)
-- Semantic Search
-- SQL Validation and Safety Guardrails
-- Answer Verification and Error Handling
+- **Interactive Business Intelligence Dashboard:** Visualizes revenue, orders, product categories, and customer analytics.
+- **Natural Language to SQL:** Converts user questions into SQL queries using Google Gemini.
+- **AI Agent:** Intelligently routes questions into three capabilities:
+  - SQL Query – retrieves business insights from PostgreSQL.
+  - General Response – answers general questions about VeriQuery.
+  - Clarification – requests additional details for incomplete questions.
+- **SQL Validation and Security:** Uses SQLGlot-based validation to restrict unsafe SQL operations and unauthorized data access.
+- **Customer Segmentation:** Applies RFM analysis and K-Means clustering to identify customer behaviour patterns.
+- **Revenue Analytics:** Analyzes product category revenue, monthly trends, and customer segment performance.
+- **REST API:** Provides backend endpoints through FastAPI.
 
 ## Technology Stack
 
-- Python
-- Pandas and NumPy
-- PostgreSQL
-- Scikit-learn
-- OpenAI API
-- FastAPI
-- Streamlit
-- Matplotlib
-- SQLGlot
-- Pytest
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Analysis | Pandas, NumPy |
+| Machine Learning | Scikit-learn, K-Means Clustering |
+| Generative AI | Google Gemini API |
+| Backend | FastAPI, Uvicorn |
+| Frontend | Streamlit |
+| Database | PostgreSQL, SQLAlchemy |
+| SQL Security | SQLGlot |
+| Testing | Pytest |
+| Visualization | Streamlit Charts, Matplotlib |
+| Version Control | Git, GitHub |
+
+## Dataset and Analytics
+
+The project uses an e-commerce dataset containing more than 1.6 million records across 9 datasets.
+
+Key analytics include:
+
+- Customer purchase behaviour
+- Revenue and sales performance
+- Product category analysis
+- Monthly revenue trends
+- RFM-based customer segmentation
+- Customer segment revenue comparison
+
+Customer segmentation covers 93,358 customers across 4 behavioural groups.
+
+## AI Agent Architecture
+
+The AI Agent uses Gemini to understand user questions and select the appropriate capability.
+
+```text
+                 User Question
+                       |
+                       v
+                Gemini AI Planner
+                       |
+             +---------+---------+
+             |         |         |
+             v         v         v
+          SQL_QUERY  GENERAL  CLARIFICATION
+             |       RESPONSE       |
+             v         |            v
+        SQL Generator  |       Ask for More
+             |         |          Details
+             v         v
+        SQL Validator  AI Response
+          (SQLGlot)      |
+             |
+             v
+       Read-Only PostgreSQL
+             |
+             v
+        Query Results
+```
+
+### AI Agent Capabilities
+
+| Capability | Function |
+|---|---|
+| SQL_QUERY | Generates, validates, and executes business SQL queries |
+| GENERAL_RESPONSE | Handles general questions and platform-related queries |
+| CLARIFICATION | Requests more information when a question is incomplete |
 
 ## Project Architecture
 
-The application is planned to contain:
+```text
+VeriQuery/
+│
+├── data/
+├── notebooks/
+├── sql/
+├── tests/
+│
+├── src/
+│   ├── agent/
+│   ├── analytics/
+│   ├── api/
+│   ├── dashboard/
+│   ├── database/
+│   ├── guardrails/
+│   ├── llm/
+│   ├── ml/
+│   └── rag/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-1. Data Analytics Module
-2. Machine Learning Module
-3. Database Module
-4. Generative AI Module
-5. RAG Module
-6. Agent Workflow
-7. SQL Guardrails
-8. Backend API
-9. Streamlit Interface
+## Dashboard Modules
+
+The Streamlit dashboard provides the following sections:
+
+1. Business Overview
+2. Product Category Analysis
+3. Monthly Revenue Trends
+4. Customer Segmentation
+5. Revenue by Customer Segment
+6. AI Business Assistant
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/manyaguptaabc/VeriQuery.git
+cd VeriQuery
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Configure the required Gemini API key and PostgreSQL database connection settings in your local environment file.
+
+Never commit API keys, passwords, or other secrets to GitHub.
+
+### 6. Start the FastAPI Backend
+
+```bash
+uvicorn src.api.main:app --reload
+```
+
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 7. Start the Streamlit Dashboard
+
+Open a second terminal, activate the virtual environment, and run:
+
+```bash
+streamlit run src/dashboard/app.py
+```
+
+Dashboard URL:
+
+`http://localhost:8501`
+
+## Testing
+
+The project includes automated tests for API functionality, AI Agent routing, and SQL validation.
+
+Latest test results:
+
+- Total tests: 65
+- Passed: 65
+- Failed: 0
+
+Run the test suite:
+
+```bash
+pytest -v
+```
+
+## Security
+
+- SQL validation using SQLGlot.
+- Restrictions on unsafe SQL operations.
+- Authorized schema, table, and column validation.
+- Read-only database query execution for Text-to-SQL.
+- Query execution timeout.
+- Restricted SQL result limits.
+
+## Future Improvements
+
+- Expand RAG-based knowledge retrieval.
+- Improve AI response verification.
+- Add more advanced business analytics.
+- Enhance dashboard visualizations.
+- Improve deployment and production monitoring.
 
 ## Project Status
 
-Currently under development.
+**Core application implemented and tested.**
 
-Features will be implemented and tested incrementally.
+The FastAPI backend, PostgreSQL analytics, Gemini-powered AI Agent, Text-to-SQL workflow, SQL validation, and Streamlit dashboard have been integrated.
 
-## Objective
+The automated test suite currently passes all 65 tests.
 
-To build a reliable AI-powered analytics application that
-allows users to ask business questions in natural language
-and receive insights backed by actual database results.
+## Author
+
+**Manya Gupta**
+
+GitHub: [manyaguptaabc](https://github.com/manyaguptaabc)
+
+Repository: [VeriQuery](https://github.com/manyaguptaabc/VeriQuery)
