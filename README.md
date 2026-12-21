@@ -232,3 +232,23 @@ The automated test suite currently passes all 65 tests.
 GitHub: [manyaguptaabc](https://github.com/manyaguptaabc)
 
 Repository: [VeriQuery](https://github.com/manyaguptaabc/VeriQuery)
+
+## Dashboard Screenshots
+
+### 1. Business Overview
+![Business Overview](screenshots/business_overview.png)
+
+### 2. Product Category Analysis
+![Product Category Analysis](screenshots/product_category_analysis.png)
+
+### 3. Monthly Revenue Trends
+![Monthly Revenue](screenshots/monthly_revenue.png)
+
+### 4. Customer Segmentation
+![Customer Segmentation](screenshots/customer_segmentation.png)
+
+### 5. Revenue by Customer Segment
+![Segment Revenue](screenshots/segment_revenue.png)
+
+### 6. AI Business Assistant
+![AI Business Assistant](screenshots/ai_business_assistant.png)
