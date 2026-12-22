@@ -77,7 +77,7 @@ if overview:
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric(
-        "Total Revenue",
+        "Gross Order Value",
         f"R$ {overview['total_revenue_brl']:,.2f}"
     )
 
@@ -113,7 +113,7 @@ if categories:
     col1, col2 = st.columns([2, 1])
 
     with col1:
-        st.subheader("Top 10 Categories by Revenue")
+        st.subheader("Top 10 Categories by Product Revenue")
 
         st.bar_chart(
             category_df.set_index("category")["revenue_brl"],
@@ -203,7 +203,7 @@ if segment_revenue:
     col1, col2 = st.columns(2)
 
     with col1:
-        st.subheader("Segment Revenue Comparison")
+        st.subheader("Gross Order Value by Customer Segment")
 
         st.bar_chart(
             revenue_df.set_index("segment")["revenue_brl"],
