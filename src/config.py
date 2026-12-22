@@ -9,7 +9,7 @@ PROJECT_NAME = "VeriQuery"
 PROJECT_DESCRIPTION = "AI-Powered Business Intelligence Platform"
 APP_VERSION = "1.0.0"
 
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 # PostgreSQL Database Configuration
 
@@ -21,5 +21,6 @@ DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 if not DB_PASSWORD:
     raise ValueError("Database password is missing. Check your .env file.")
+
 READONLY_DB_USER = os.getenv("READONLY_DB_USER", "veriquery_readonly")
 READONLY_DB_PASSWORD = os.getenv("VERIQUERY_READONLY_PASSWORD")
