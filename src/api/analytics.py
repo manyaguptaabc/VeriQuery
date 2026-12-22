@@ -39,7 +39,7 @@ def get_business_overview():
     """)
 
     with engine.connect() as connection:
-        result = connection.execute(query).mappings().one()
+        result = connection.execute(query).mappings().first()
 
     return dict(result)
 
@@ -78,8 +78,6 @@ def get_top_categories():
         results = connection.execute(query).mappings().all()
 
     return [dict(row) for row in results]
-
-
 
 
 @router.get("/monthly-revenue")
@@ -134,6 +132,7 @@ def get_customer_segments():
 
     return [dict(row) for row in results]
 
+
 @router.get("/segment-revenue")
 def get_segment_revenue():
 
@@ -161,8 +160,10 @@ def get_segment_revenue():
         ORDER BY revenue_brl DESC;
     """)
 
-    with engine.connect() as connection:
+    with engine.begin() as connection:
+        connection.execute(
+            text("SET LOCAL max_parallel_workers_per_gather = 0")
+        )
         results = connection.execute(query).mappings().all()
 
     return [dict(row) for row in results]
-
