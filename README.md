@@ -252,3 +252,26 @@ Repository: [VeriQuery](https://github.com/manyaguptaabc/VeriQuery)
 
 ### 6. AI Business Assistant
 ![AI Business Assistant](screenshots/ai_business_assistant.png)
+
+## Example: AI Business Assistant
+
+**User Question:**
+Show the top 5 product categories by revenue.
+
+**AI Agent Workflow:**
+1. Gemini classifies the request as `SQL_QUERY`.
+2. The SQL Generator creates a query.
+3. SQLGlot validates the generated SQL.
+4. The query executes against the read-only PostgreSQL database.
+5. Results are returned to the dashboard.
+
+**Query Results:**
+
+| Product Category | Revenue |
+|---|---:|
+| health_beauty | 1,412,089.53 |
+| watches_gifts | 1,264,333.12 |
+| bed_bath_table | 1,225,209.26 |
+| sports_leisure | 1,118,256.91 |
+| computers_accessories | 1,032,723.77 |
+
